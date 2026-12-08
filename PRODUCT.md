@@ -31,7 +31,8 @@ Success means a visitor understands within one viewport who Piyush is and what h
 ## Operating Context
 
 - The README is **partly machine-written**. One GitHub Action injects content into it on a schedule, bounded by HTML comment markers that must survive any edit:
-  - `<!-- BLOG-POST-LIST:START -->` / `<!-- BLOG-POST-LIST:END -->` — `gautamkrishnar/blog-post-workflow`, pulls 10 posts from the site RSS nightly.
+  - `<!-- BLOG-POST-LIST:START -->` / `<!-- BLOG-POST-LIST:END -->` — `gautamkrishnar/blog-post-workflow` (SHA-pinned in `.github/workflows/blogpost.yml`), pulls 3 posts from the site RSS nightly.
+- `.github/workflows/verify.yml` runs on push and pull requests to validate `scripts/generate-readme-assets.mjs --check`, verify the `BLOG-POST-LIST` markers and `assets/*.svg` references, and run `agentgate` on PRs.
 - The contribution snake (`Platane/snk`) and the recent-activity feed (`jamesgeorge007/github-activity-readme`) were removed: the snake failed WCAG contrast and was off-palette, and the activity feed was drive-by issue comments whose workflow had been failing on a revoked token. A third workflow, `anmol098/waka-readme-stats`, used to write a `<!--START_SECTION:waka-->` block into the middle of the document. It was removed along with the block, because a 60-line auto-generated section of ASCII bar charts was the least credible thing on the page and it had already begun reporting "No Activity Tracked This Week". Nothing regenerates it.
 - The remaining workflow does not trigger on push. A change that empties those regions ships visibly empty sections until the next scheduled run, so populated contents are ported across by hand rather than replaced with placeholders.
 - The profile's own commit history shows a bot identity (`bot@piyushmehta.com`) pushing automated updates, so the README changes on its own and must stay conflict-free.
@@ -54,21 +55,19 @@ Success means a visitor understands within one viewport who Piyush is and what h
 
 - **Voice:** direct, specific, evidence-led. States what was built, what it does, and what the constraint was. Avoids superlatives and growth-marketing register.
 - **Consistency with piyushmehta.com:** the profile is the same product surface as the site, not a separate brand. Where the site has a house framing, the profile should not contradict it.
-- **Privacy:** the contact email is published in the README for collaborator enquiries. Keep it published; do not add new personal contact details without explicit approval.
-- **Existing assets:** `code.gif`, `_resume_.gif`, `assets/banner.jpg`, `assets/bar_graph.png` are committed in the repository and may be used.
+- **Privacy:** personal email was intentionally removed from the README in favor of Calendly (`Book a call`), `piyushmehta.com`, `LinkedIn`, and `piyushmehta.com/resume`. Do not publish personal contact details without explicit approval.
+- **Generated assets:** Two-Ink SVG pairs (`mark-{dark,light}.svg`, `cta-{dark,light}.svg`, `metrics-{dark,light}.svg`, `metrics-compact-{dark,light}.svg`) live in `assets/` and are generated deterministically by `scripts/generate-readme-assets.mjs`.
 
 ## Evidence on Hand
 
-Verified from the GitHub API on 2026-09-25:
+Verified from the GitHub API on 2026-12-08:
 
-- **396 followers, 29 public repositories, location Canada, account created 2016-04-02.**
-- **Profile `bio` field is empty** and `company` is unset — unused inventory on the profile header itself.
-- **Flagship repository `PiyushMehta.com` — 32 stars, the most-starred repo on the account**, described as "Portfolio and technical blog — Astro 7, React 19, Tailwind CSS v4, MDX".
-- Other notable repos: `awesome-portfolio` (23★), `piyush97` (10★), `GitCompete` (10★), `Slika-API` (10★), `omaswitch` (8★, QML), `saas-startup` (7★), `khel-ke-baat-karen` (6★, Dart), `Homelab` (5★), `interview-prep-portal` (4★), `DotFiles` (3★).
-- **Actual language distribution across the 24 repos carrying a language:** TypeScript 7, JavaScript 4, Shell 3, Python 2, HTML 2, C 1, QML 1, HCL 1, Dart 1, Jupyter 1.
-- **No repository uses Next.js or NestJS.**
+- **396 followers, 22 public repositories, location Canada, account created 2016-04-02.**
+- **Profile `bio` field is empty** and `company` is unset — unused inventory on the profile header itself (requires `user` scope or GitHub UI to update).
+- **Flagship repository `PiyushMehta.com` — 33 stars, the most-starred repo on the account**, described as "Portfolio, technical blog, and Ask Piyush: a streaming AI assistant grounded in my work and writing, powered by Cloudflare Workers AI. Built with Astro 7, React 19, and Tailwind CSS v4."
+- Other notable repos: `awesome-portfolio` (23★), `omaswitch` (14★, QML/JS), `piyush97` (10★), `GitCompete` (10★), `Slika-API` (10★, archived), `saas-startup` (7★), `khel-ke-baat-karen` (6★, archived), `homelab-gitops` (4★), `interview-prep-portal` (4★), `watchbot` (2★), `agentgate` (1★), `understory` (1★), `roasttube` (1★), `IndianFoodRecommends`.
 
-Authoritative project and service detail lives in `PiyushMehta.com/src/data/portfolio.ts`: FocusTube, Enterprise AI Workflows, Scalable Product Platform, PiyushMehta.com, Homelab and GitOps, Interview Prep Portal, Developer Education and Talks. Services offered include Senior Software Engineer, Senior Software Consultant, and Full Stack Developer roles.
+Authoritative project and service detail lives in `PiyushMehta.com/src/data/portfolio.ts`: Indian Food Recommends, Understory, agentgate, OmaSwitch, FocusTube, RoastTube, Enterprise AI Workflows, Scalable Product Platform, PiyushMehta.com, Homelab and GitOps, Interview Prep Portal, Developer Education and Talks. Services offered include Senior Software Engineer, Senior Software Consultant, and Full Stack Developer roles.
 
 **Absences future work must not fabricate:** no customer testimonials, no named clients, no revenue or user numbers beyond what the portfolio site already publishes, no benchmark claims, no awards.
 
@@ -82,4 +81,4 @@ Authoritative project and service detail lives in `PiyushMehta.com/src/data/port
 
 ## Accessibility & Inclusion
 
-Every image and link carries descriptive `alt` text — decorative-only alt text is not acceptable here, because the images carry real content (project cards, language charts, contribution graph). The profile must remain comprehensible in GitHub's dark theme, which inverts the page background; nothing may rely on light-only contrast. No motion may be the sole carrier of information.
+Every image and link carries descriptive `alt` text — decorative-only alt text is not acceptable here, because the images carry real content (monogram, action button, outcome rail). Explicit `-dark` and `-light` SVG variants selected by `<picture>` keep the profile legible across GitHub's dark and light themes even when OS and GitHub theme settings differ. No motion may be the sole carrier of information.

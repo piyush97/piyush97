@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="36" viewBox="0 0 156 36" role="img" aria-label="Book a call">
+  <rect x="0" y="0" width="156" height="36" rx="6" fill="#8d3d1f"/>
+  <svg x="16" y="11" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#fffaf0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="2" y="3" width="12" height="11" rx="1.5"/>
+    <line x1="2" y1="6.5" x2="14" y2="6.5"/>
+    <line x1="5.5" y1="1.5" x2="5.5" y2="4"/>
+    <line x1="10.5" y1="1.5" x2="10.5" y2="4"/>
+  </svg>
+  <text x="40" y="22.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="0.08em" fill="#fffaf0">BOOK A CALL</text>
+</svg>

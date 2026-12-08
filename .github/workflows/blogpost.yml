@@ -1,15 +1,25 @@
 name: Latest blog post workflow
+
 on:
-  schedule:    # Runs at 12am UTC
+  schedule: # Runs at 12am UTC
     - cron: '0 0 * * *'
-  workflow_dispatch: # Run workflow manually (without waiting for the cron to be called), through the Github Actions Workflow page directly
+  workflow_dispatch: # Run workflow manually through the GitHub Actions UI
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-post-workflow
+  cancel-in-progress: false
+
 jobs:
   update-readme-with-blog:
     name: Update this repo's README with latest blog posts
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: gautamkrishnar/blog-post-workflow@master
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: gautamkrishnar/blog-post-workflow@7d88c6958c21b0d0032567cd37f0eb93f1afce8b # v1.9.8
         with:
           feed_list: "https://piyushmehta.com/rss.xml"
           max_post_count: 3

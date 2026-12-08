@@ -1,0 +1,72 @@
+name: Verify README and assets
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'README.md'
+      - 'assets/**'
+      - 'scripts/**'
+      - '.github/workflows/**'
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify assets and README links
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check SVG assets match generator
+        run: node scripts/generate-readme-assets.mjs --check
+      - name: Check README structure and asset references
+        run: |
+          node --input-type=module -e '
+            import { existsSync, readFileSync } from "node:fs";
+
+            const readme = readFileSync("README.md", "utf8");
+            const start = "<!-- BLOG-POST-LIST:START -->";
+            const end = "<!-- BLOG-POST-LIST:END -->";
+            const si = readme.indexOf(start);
+            const ei = readme.indexOf(end);
+            if (si === -1 || ei === -1 || ei <= si) {
+              throw new Error("Missing or malformed BLOG-POST-LIST markers in README.md");
+            }
+            const blogSection = readme.slice(si + start.length, ei);
+            if (!/^- \[/m.test(blogSection)) {
+              throw new Error("BLOG-POST-LIST section has no blog post entries");
+            }
+
+            const assetRefs = [...readme.matchAll(/https:\/\/raw\.githubusercontent\.com\/piyush97\/piyush97\/master\/(assets\/[A-Za-z0-9._-]+\.svg)/g)];
+            if (assetRefs.length === 0) {
+              throw new Error("No raw.githubusercontent.com asset references found in README.md");
+            }
+            for (const [, relPath] of assetRefs) {
+              if (!existsSync(relPath)) {
+                throw new Error(`Referenced README asset missing on disk: ${relPath}`);
+              }
+            }
+            console.log(`Verified ${assetRefs.length} asset URLs and BLOG-POST-LIST block.`);
+          '
+
+  agentgate:
+    name: agentgate
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: piyush97/agentgate@4f91e1f01fbea8372a483690b3bb15b9fa5c5c39 # v0.1.3
