@@ -56,7 +56,7 @@ Success means a visitor understands within one viewport who Piyush is and what h
 - **Voice:** direct, specific, evidence-led. States what was built, what it does, and what the constraint was. Avoids superlatives and growth-marketing register.
 - **Consistency with piyushmehta.com:** the profile is the same product surface as the site, not a separate brand. Where the site has a house framing, the profile should not contradict it.
 - **Privacy:** personal email was intentionally removed from the README in favor of Calendly (`Book a call`), `piyushmehta.com`, `LinkedIn`, and `piyushmehta.com/resume`. Do not publish personal contact details without explicit approval.
-- **Generated assets:** Two-Ink SVG pairs (`mark-{dark,light}.svg`, `cta-{dark,light}.svg`, `metrics-{dark,light}.svg`, `metrics-compact-{dark,light}.svg`) live in `assets/` and are generated deterministically by `scripts/generate-readme-assets.mjs`.
+- **Generated assets:** Two-Ink SVG pairs (`header-{dark,light}.svg`, `header-compact-{dark,light}.svg`, `cta-{dark,light}.svg`, `rule-{dark,light}.svg`) live in `assets/` and are generated deterministically by `scripts/generate-readme-assets.mjs`.
 
 ## Evidence on Hand
 
@@ -81,4 +81,4 @@ Authoritative project and service detail lives in `PiyushMehta.com/src/data/port
 
 ## Accessibility & Inclusion
 
-Every image and link carries descriptive `alt` text — decorative-only alt text is not acceptable here, because the images carry real content (monogram, action button, outcome rail). Explicit `-dark` and `-light` SVG variants selected by `<picture>` keep the profile legible across GitHub's dark and light themes even when OS and GitHub theme settings differ. No motion may be the sole carrier of information.
+Every meaningful image and link carries descriptive `alt` text — the masthead and primary action button carry real text content, while decorative hairline rules use `alt=""`. Explicit `-dark` and `-light` SVG variants selected by `<picture>` keep the profile legible across GitHub's dark and light themes even when OS and GitHub theme settings differ. No motion may be the sole carrier of information.

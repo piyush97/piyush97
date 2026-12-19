@@ -18,17 +18,17 @@ colors:
   amber-signal: "#ffcc68"
   rust-signal: "#8d3d1f"
 typography:
-  display: { fontFamily: "Muli, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontWeight: 800 }
-  metric-value: { fontFamily: "Muli, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: "34px", fontWeight: 800 }
+  display: { fontFamily: "Muli, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: "26px", fontWeight: 800, letterSpacing: "-0.02em" }
+  subtitle: { fontFamily: "Muli, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: "14px", fontWeight: 400 }
   label: { fontFamily: "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace", fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em" }
-  metric-label: { fontFamily: "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em" }
+  meta: { fontFamily: "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace", fontSize: "12px", fontWeight: 600 }
 ---
 
 # Design system: piyush97 profile README
 
 ## Overview
 
-Inherits **The Evidence Ledger** from [PiyushMehta.com](https://github.com/piyush97/PiyushMehta.com). GitHub strips CSS from profile READMEs and blocks `data:` image URIs, so colors, hairlines, and metric typography ship as committed, theme-baked SVGs in `assets/`. Edit `scripts/generate-readme-assets.mjs` and re-run it after token changes; CI enforces `node scripts/generate-readme-assets.mjs --check`.
+Inherits **The Evidence Ledger** from [PiyushMehta.com](https://github.com/piyush97/PiyushMehta.com). GitHub strips CSS from profile READMEs and blocks `data:` image URIs, so colors, masthead typography, and hairline rules ship as committed, theme-baked SVGs in `assets/`. Edit `scripts/generate-readme-assets.mjs` and re-run it after token changes; CI enforces `node scripts/generate-readme-assets.mjs --check`.
 
 ## Colors & Two-Ink Rule
 
@@ -36,17 +36,17 @@ Dark and light share semantic roles while picking readable values per ground. Ev
 
 | Token | Dark | Light | Role |
 |---|---|---|---|
-| `--ink` / `--surface` | `#171a2f` / `#222640` | `#f6f3ea` / `#fffaf0` | page ground / raised panel |
-| `--text` / `--secondary` | `#f6f7ff` / `#b4bad8` | `#121827` / `#5a5f70` | headings / supporting copy |
-| `--muted` | `#8f96ba` | `#666c7d` | metric sub-labels (light `#666c7d` = 4.72:1 on paper, WCAG AA) |
-| `--rule` / card border | `#343a5f` / `#343a5f` | `#ddd3c2` / `#9a8f7c` | 1px hairlines / SVG panel stroke |
-| `--signal` / button ink | `#ffcc68` / `#171a2f` | `#8d3d1f` / `#fffaf0` | monogram, CTA, measured values only |
+| `--ink` / `--surface` | `#171a2f` / `#222640` | `#f6f3ea` / `#fffaf0` | page ground / monogram tile fill |
+| `--text` / `--secondary` | `#f6f7ff` / `#b4bad8` | `#121827` / `#5a5f70` | display name / role subtitle |
+| `--muted` | `#8f96ba` | `#666c7d` | domain and location metadata (light `#666c7d` = 4.72:1 on paper, WCAG AA) |
+| `--rule` / card border | `#343a5f` / `#343a5f` | `#ddd3c2` / `#9a8f7c` | 1px hairlines / monogram tile stroke |
+| `--signal` / button ink | `#ffcc68` / `#171a2f` | `#8d3d1f` / `#fffaf0` | monogram and primary CTA only |
 
 ## Typography, Layout & Assets
 
-- **Type (*Code Means Code*):** `Muli` carries voice and metric values; monospace carries CTA labels and metric metadata. Markdown uses `#` (`h1`) for the name and `###` (`h3`) for sections to avoid GitHub's heavy `h2` underline.
-- **Layout:** Strictly left-aligned, single-screen profile with no prose tables (tables crush at 390px). `metrics-{dark,light}.svg` (`760x104`) swaps to `metrics-compact-{dark,light}.svg` (`460x208`, 2x2) under `max-width: 560px`.
-- **Assets:** `mark-{dark,light}.svg` (`64x64`, `rx="8"`), `cta-{dark,light}.svg` (`156x36`, `rx="6"`, 14x14 monochrome calendar icon), `metrics-{dark,light}.svg`, and `metrics-compact-{dark,light}.svg`.
+- **Type (*Code Means Code*):** `Muli` carries the display name and role subtitle; monospace is reserved for the domain colophon and CTA label. Markdown uses `###` (`h3`) for sections to avoid GitHub's heavy `h2` underline.
+- **Layout:** Strictly left-aligned, single-screen profile with no prose tables (tables crush at 390px) and no unverified claim/metric strips. `header-{dark,light}.svg` (`760x88`) swaps to `header-compact-{dark,light}.svg` (`460x92`) under `max-width: 560px`.
+- **Assets:** `header-{dark,light}.svg` (`760x88`), `header-compact-{dark,light}.svg` (`460x92`), `cta-{dark,light}.svg` (`156x36`, `rx="6"`, 14x14 monochrome calendar icon), and `rule-{dark,light}.svg` (`760x8`, non-scaling 1px hairline).
 
 ## Anti-Slop & Platform Rules
 
