@@ -5,8 +5,11 @@ on:
     branches: [master]
     paths:
       - 'README.md'
+      - 'docs/**'
       - 'assets/**'
       - 'scripts/**'
+      - '.vale.ini'
+      - 'styles/**'
       - '.github/workflows/**'
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
@@ -56,6 +59,8 @@ jobs:
             }
             console.log(`Verified ${assetRefs.length} asset URLs and BLOG-POST-LIST block.`);
           '
+      - name: Lint README and docs for AI slop
+        run: node scripts/lint-docs.mjs
 
   agentgate:
     name: agentgate

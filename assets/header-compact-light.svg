@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="92" viewBox="0 0 460 92" role="img" aria-label="Piyush Mehta — Senior Software Engineer, Toronto, Canada">
+  <rect x="0.5" y="10.5" width="52" height="52" rx="8" fill="#fffaf0" stroke="#9a8f7c" stroke-width="1"/>
+  <text x="26.5" y="37" text-anchor="middle" dominant-baseline="central" font-family="'Muli', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="0.02em" fill="#8d3d1f">PM</text>
+  <text x="68" y="31" font-family="'Muli', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.02em" fill="#121827">Piyush Mehta</text>
+  <text x="68" y="52" font-family="'Muli', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5a5f70">Senior Software Engineer</text>
+  <text x="68" y="70" font-family="'Muli', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#666c7d">Toronto, Canada</text>
+  <line x1="0" y1="91.5" x2="460" y2="91.5" stroke="#ddd3c2" stroke-width="1"/>
+</svg>
