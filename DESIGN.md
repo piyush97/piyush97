@@ -1,184 +1,54 @@
 ---
 name: piyush97 profile README
-description: The Evidence Ledger, applied to a surface that cannot use CSS.
+description: The Evidence Ledger, applied to a GitHub profile surface without CSS.
 colors:
   ink-night: "#171a2f"
-  ink-deep: "#0f1221"
   surface-night: "#222640"
   paper-warm: "#f6f3ea"
   paper-surface: "#fffaf0"
   text-bright: "#f6f7ff"
   text-ink: "#121827"
   text-secondary: "#b4bad8"
+  text-secondary-day: "#5a5f70"
   text-muted: "#8f96ba"
   text-muted-day: "#666c7d"
   border-night: "#343a5f"
   border-paper: "#ddd3c2"
+  border-paper-card: "#9a8f7c"
   amber-signal: "#ffcc68"
   rust-signal: "#8d3d1f"
 typography:
-  display:
-    fontFamily: "Muli, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-    fontWeight: 800
-  label:
-    fontFamily: "Source Code Pro, ui-monospace, SFMono-Regular, Menlo, monospace"
-    fontSize: "13px"
-    fontWeight: 700
-    letterSpacing: "0.12em"
-  metric-value:
-    fontFamily: "Muli, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-    fontSize: "34px"
-    fontWeight: 800
-  metric-label:
-    fontFamily: "Source Code Pro, ui-monospace, SFMono-Regular, Menlo, monospace"
-    fontSize: "11px"
-    fontWeight: 700
-    letterSpacing: "0.12em"
+  display: { fontFamily: "Muli, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontWeight: 800 }
+  metric-value: { fontFamily: "Muli, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: "34px", fontWeight: 800 }
+  label: { fontFamily: "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace", fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em" }
+  metric-label: { fontFamily: "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em" }
 ---
 
 # Design system: piyush97 profile README
 
 ## Overview
 
-**Creative North Star: "The Evidence Ledger"**, inherited from
-[PiyushMehta.com](https://github.com/piyush97/PiyushMehta.com). This is the same
-product surface as the site, not a separate brand. Its north star, palette, type
-roles, and named rules are defined in that repository's `DESIGN.md`; this file
-records only how they survive a surface with no CSS.
+Inherits **The Evidence Ledger** from [PiyushMehta.com](https://github.com/piyush97/PiyushMehta.com). GitHub strips CSS from profile READMEs and blocks `data:` image URIs, so colors, hairlines, and metric typography ship as committed, theme-baked SVGs in `assets/`. Edit `scripts/generate-readme-assets.mjs` and re-run it after token changes; CI enforces `node scripts/generate-readme-assets.mjs --check`.
 
-The defining constraint of this artifact: **GitHub strips CSS from README
-markdown and blocks `data:` URIs in images.** There is no stylesheet, no hover
-state, no custom property, and no way to set a background colour on an element.
-Every decision below is a consequence of that.
+## Colors & Two-Ink Rule
 
-## Colors
-
-The full palette is the site's. What changes here is the delivery mechanism.
+Dark and light share semantic roles while picking readable values per ground. Every asset ships as explicit `-dark.svg` and `-light.svg` pairs selected via `<picture>` `prefers-color-scheme` rather than internal SVG `@media` queries, preventing broken contrast when GitHub theme and OS theme differ.
 
 | Token | Dark | Light | Role |
 |---|---|---|---|
-| `--ink` | `#171a2f` | `#f6f3ea` | page ground |
-| `--surface` | `#222640` | `#fffaf0` | raised panels |
-| `--text` | `#f6f7ff` | `#121827` | headings, record labels |
-| `--secondary` | `#b4bad8` | `#5a5f70` | supporting copy |
-| `--muted` | `#8f96ba` | `#666c7d` | metric sub-labels |
-| `--rule` | `#343a5f` | `#ddd3c2` | hairlines |
-| `--signal` | `#ffcc68` | `#8d3d1f` | decisions, actions, measured values |
+| `--ink` / `--surface` | `#171a2f` / `#222640` | `#f6f3ea` / `#fffaf0` | page ground / raised panel |
+| `--text` / `--secondary` | `#f6f7ff` / `#b4bad8` | `#121827` / `#5a5f70` | headings / supporting copy |
+| `--muted` | `#8f96ba` | `#666c7d` | metric sub-labels (light `#666c7d` = 4.72:1 on paper, WCAG AA) |
+| `--rule` / card border | `#343a5f` / `#343a5f` | `#ddd3c2` / `#9a8f7c` | 1px hairlines / SVG panel stroke |
+| `--signal` / button ink | `#ffcc68` / `#171a2f` | `#8d3d1f` / `#fffaf0` | monogram, CTA, measured values only |
 
-**The Two-Ink Rule** is the site's rule and it is load-bearing here: dark and
-light share semantic roles, but each picks its own readable values. Every asset
-in `assets/` is generated as an explicit `-dark.svg` and `-light.svg` pair
-selected via `<picture>` `prefers-color-scheme` media queries, rather than
-relying on `@media` inside an `<img>` SVG where a mismatch between GitHub theme
-and OS theme breaks legibility.
+## Typography, Layout & Assets
 
-The light `--muted` is `#666c7d`, and neither inherited nor plausible default
-value works. Measured against `#f6f3ea`: the site's dark-theme `#8f96ba` is
-**2.61:1** and the GitHub-style default `#7c8093` is **3.53:1** — both fail WCAG
-AA for 11px text. `#666c7d` measures 4.72:1 on paper, 5.24:1 on white, and
-5.04:1 on paper-surface.
+- **Type (*Code Means Code*):** `Muli` carries voice and metric values; monospace carries CTA labels and metric metadata. Markdown uses `#` (`h1`) for the name and `###` (`h3`) for sections to avoid GitHub's heavy `h2` underline.
+- **Layout:** Strictly left-aligned, single-screen profile with no prose tables (tables crush at 390px). `metrics-{dark,light}.svg` (`760x104`) swaps to `metrics-compact-{dark,light}.svg` (`460x208`, 2x2) under `max-width: 560px`.
+- **Assets:** `mark-{dark,light}.svg` (`64x64`, `rx="8"`), `cta-{dark,light}.svg` (`156x36`, `rx="6"`, 14x14 monochrome calendar icon), `metrics-{dark,light}.svg`, and `metrics-compact-{dark,light}.svg`.
 
-## Typography
+## Anti-Slop & Platform Rules
 
-Muli carries the voice. Source Code Pro is reserved for measured artifacts:
-record labels, metric values, and their sub-labels. That is the site's *Code
-Means Code* rule, and on a surface with no other typographic device it does more
-work than usual.
-
-GitHub sets the reading face itself, so type here is a fixed ladder rather than a
-scale the artifact controls: `h1` for the name, `h2` for sections, body for
-prose. Hierarchy is built from weight and section order, not from size the
-README can tune.
-
-## Layout and the responsive problem
-
-**GitHub does not reflow.** A table that reads well at 960px crushes at 390px,
-because each column simply gets narrower. This is not a styling bug that a media
-query could fix; there are no media queries. Two consequences shaped the build:
-
-- **No table holds prose.** An earlier revision used a three-column
-  `Constraint / Decision / Outcome` table and a three-column project table. At
-  390px both collapsed into vertical ribbons of two- and three-character lines.
-  Tables are not used for prose on this surface at all; the record became
-  stacked blocks and the project list became name-then-detail pairs.
-- **Wide assets need a narrow twin.** The four-up outcome rail is 760px
-  intrinsic, which scales down sharply at 390px and drops its 11px labels under 6px.
-  `assets/metrics-compact-{dark,light}.svg` is a 2x2 raised-panel variant at 460px,
-  swapped in by combined `<picture>` `prefers-color-scheme` and `max-width: 560px`
-  media queries. GitHub supports `<picture>` and emits `<themed-picture>`.
-
-## Assets
-
-All colour arrives as committed theme-baked SVGs referenced from `raw.githubusercontent.com`,
-generated by `scripts/generate-readme-assets.mjs`. Run it after any token change;
-CI enforces `node scripts/generate-readme-assets.mjs --check` so the committed files
-stay byte-identical to a fresh run and no stale SVGs remain.
-
-| Asset | Job |
-|---|---|
-| `mark-dark.svg` / `mark-light.svg` | brand monogram tile, 64x64 |
-| `cta-dark.svg` / `cta-light.svg` | Evidence Ledger `BOOK A CALL` action button, 156x36 |
-| `metrics-dark.svg` / `metrics-light.svg` | four-up outcome rail, 760x104 |
-| `metrics-compact-dark.svg` / `metrics-compact-light.svg` | 2x2 raised-panel outcome card for narrow viewports, 460x208 |
-
-## Named rules
-
-**The Ledger Rule.** The signal ink (`#ffcc68` dark / `#8d3d1f` light) marks
-decisions, actions, and measured values. It appears on the four metric values,
-the monogram, and the primary `BOOK A CALL` action. It does not appear on
-section headings or body copy.
-
-**The Weight Before Color Rule.** The site's rule, and here it is the only
-hierarchy available, since the artifact cannot set type size.
-
-**The Code Means Code Rule.** Mono marks the record and the metrics. It is never
-a costume for "technical."
-
-**The Two-Ink Rule.** As above. Every asset ships both schemes.
-
-## Known platform breaches
-
-These are GitHub's, not choices, and are recorded rather than papered over:
-
-- **Links** render in GitHub's link blue, not signal ink.
-- **`<hr>` is heavier than the 1px hairline** the contract specifies, and `h1`/`h2`
-  underlines are GitHub's `--borderColor`. Two rule weights, not three.
-
-- **The contribution graph is off-palette and fails contrast.** `Platane/snk`
-  renders GitHub greens (`#00c647`, `#7ee787`, `#4ac26b`, `#0f6d31`) plus a
-  purple snake stub, six inks and none of them the ledger's, and the generator
-  takes no palette argument for the cell fills. In light mode it is by a wide
-  margin the most saturated object on the page, which inverts "the accent stays
-  rare": the accent's competitor is enormous.
-
-  It is also an accessibility failure, and this one is not a matter of taste.
-  WCAG 1.4.11 requires 3:1 for meaningful graphics. Measured against their
-  grounds, `#7ee787` is **1.54:1**, `#00c647` is **2.29:1**, and dark-mode
-  `#0f6d31` is **2.93:1**. The lowest-activity cells are effectively invisible,
-  so the graph flatters its own subject by hiding absence.
-
-  **Decided: cut.** Every other breach on this list is GitHub refusing to render
-  something. This one is a third-party asset that is kept on purpose. The
-  alternatives are recolouring the generator, replacing it with a
-  ledger-native contribution view, or cutting it. Cutting also removes the
-  `START_SECTION:activity` block, which is four issue comments and one PR —
-  two of them on the same issue — sitting in the last 15% of the page, directly
-  before the call to action. For a hiring manager that reads as drive-by
-  commenting rather than as evidence. Both the graph and the activity block
-  were removed, with their workflows.
-
-## Automation
-
-Two SHA-pinned, least-privilege workflows maintain and verify this repository:
-
-| Workflow | Purpose | Permissions | Cadence |
-|---|---|---|---|
-| `.github/workflows/blogpost.yml` | Updates `<!-- BLOG-POST-LIST:START/END -->` via `gautamkrishnar/blog-post-workflow` | `contents: write` | nightly (`0 0 * * *`) + dispatch |
-| `.github/workflows/verify.yml` | Verifies `--check` assets, README structure/URLs, and runs `agentgate` on PRs | `contents: read` (+ `pull-requests: read` on PR) | push (`master`) + PR |
-
-`blogpost.yml` does not trigger on push. A redesign that empties that region ships
-a visibly empty section until the next scheduled run (and fails `verify.yml`), so
-the populated contents are ported across by hand rather than replaced with placeholders.
-
-`waka-time.yml` was removed with the WakaTime block it maintained. Leaving it
-would have re-inserted a 60-line auto-generated block on the next nightly run.
+- **Banned visuals:** gradients, glowing `box-shadow` or SVG glow/drop-shadow filters, `backdrop-blur` glassmorphism, gradient heading text, centered hero blocks, 3-column icon-in-circle feature grids, uniform marketing cards, decorative emojis, and off-palette third-party widgets (`Platane/snk`, WakaTime, `shields.io` badge walls).
+- **Automation & privacy:** Keep `<!-- BLOG-POST-LIST:START -->` and `<!-- BLOG-POST-LIST:END -->` populated (`.github/workflows/blogpost.yml` runs nightly, not on push). Never publish personal email without approval. Links render in GitHub link blue (known platform constraint).
