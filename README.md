@@ -34,8 +34,20 @@ Open to senior engineering roles and consulting on AI workflows.
 - **[Understory](https://github.com/piyush97/understory)** — Engineering blog explainers built on Cloudflare Workers, D1, Queues, and Workers AI · [Live](https://understory.piyushmehta.com)
 - **[IndianFoodRecommends](https://github.com/piyush97/IndianFoodRecommends)** — Restaurant index ranked by distinct food vloggers with timestamped source clips (Next.js, Postgres/PostGIS) · [Live](https://indian-food-recommends.vercel.app)
 - **[OmaSwitch](https://github.com/piyush97/omaswitch)** — Alt+Tab window switcher for Omarchy with MRU ordering, live previews, and on-device OCR search · [Write-up](https://piyushmehta.com/blog/omaswitch-alt-tab-omarchy)
-- **[homelab-gitops](https://github.com/piyush97/homelab-gitops)** — Proxmox homelab managed with Terraform and Ansible, CI validation, and drift detection · [Architecture](https://github.com/piyush97/homelab-gitops/blob/main/docs/architecture.md)
+- **[rigbench](https://github.com/piyush97/rigbench)** — Code-graded evals for choosing which local model and quantization to run on your own GPU · [Dashboard](https://piyush97.github.io/rigbench/)
 - **[PiyushMehta.com](https://github.com/piyush97/PiyushMehta.com)** — Portfolio, technical blog, and Ask Piyush assistant on Astro and Cloudflare Workers · [Live](https://piyushmehta.com)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/rule-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/rule-light.svg">
+  <img src="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/rule-light.svg" alt="" width="760" />
+</picture>
+
+### Open source contributions
+
+- **[OmniRoute](https://github.com/cheaper-inference/OmniRoute/pull/15485)** — Preserved explicit provider priorities when a provider is edited
+- **[Actual Budget](https://github.com/actualbudget/actual/pull/9080)** — Added translation contexts for the news Post badge and updated the notes link
+- **[Astro docs](https://github.com/withastro/docs/pull/14664)** — Pinned the Prisma Postgres guide to Prisma ORM 7 and fixed its broken v7 setup steps
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/rule-dark.svg">
