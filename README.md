@@ -12,6 +12,10 @@ Building production LLM systems (RAG pipelines, MCP tools, and agentic workflows
 
 Open to senior engineering roles and consulting on AI workflows.
 
+<!-- NOW:START -->
+> **Now:** building [lab](https://github.com/piyush97/lab) — last pushed today, Index of Piyush Mehta's smaller experiments. Latest post: [Steps × Context: Where 64.5% of a Coding-Agent Bill Goes](https://piyushmehta.com/blog/agent-bill-is-steps-times-context)
+<!-- NOW:END -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/typing-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/typing-light.svg">
@@ -45,6 +49,7 @@ Open to senior engineering roles and consulting on AI workflows.
 - **[rigbench](https://github.com/piyush97/rigbench)** — Code-graded evals for choosing which local model and quantization to run on your own GPU · [Dashboard](https://piyush97.github.io/rigbench/)
 - **[PiyushMehta.com](https://github.com/piyush97/PiyushMehta.com)** — Portfolio, technical blog, and Ask Piyush assistant on Astro and Cloudflare Workers · [Live](https://piyushmehta.com)
 - **[profile-mcp](https://github.com/piyush97/profile-mcp)** — This profile as an MCP server: 6 tools, 4 live resources, one `interview-me` prompt · [Endpoint](https://piyushmehta.com/mcp)
+- **[lab](https://github.com/piyush97/lab)** — Index of my smaller experiments
 
 <a href="https://piyush97.github.io/GitCompete/">
   <picture>
