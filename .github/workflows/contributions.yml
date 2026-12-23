@@ -1,0 +1,34 @@
+name: Refresh contribution snake
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contributions
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Fetch contributions and regenerate snake
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch last 27 weeks from GitHub GraphQL
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/fetch-contributions.mjs
+      - name: Regenerate Two-Ink assets
+        run: node scripts/generate-readme-assets.mjs
+      - name: Commit if the snake moved
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/
+          git diff --cached --quiet || git commit -m "assets: refresh contribution snake from real history"
+          git push

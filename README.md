@@ -12,6 +12,12 @@ Building production LLM systems (RAG pipelines, MCP tools, and agentic workflows
 
 Open to senior engineering roles and consulting on AI workflows.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/typing-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/typing-light.svg">
+  <img src="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/typing-light.svg" alt="Senior Software Engineer — Toronto. Building production LLM systems: RAG, MCP, agentic workflows. Talk to my work, not my bio." width="760" height="36" />
+</picture>
+
 <a href="https://calendly.com/piyushmehta/15min">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/cta-dark.svg">
@@ -21,6 +27,8 @@ Open to senior engineering roles and consulting on AI workflows.
 </a>
 
 [piyushmehta.com](https://piyushmehta.com) · [LinkedIn](https://www.linkedin.com/in/piyush24/) · [Resume](https://piyushmehta.com/resume)
+
+**Talk to my work, not my bio.** This profile is also an [MCP server](https://github.com/piyush97/profile-mcp) — repos, posts, and decisions live from the GitHub API and RSS, queryable by any agent: `https://profile-mcp.me-038.workers.dev/mcp`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/rule-dark.svg">
@@ -36,6 +44,32 @@ Open to senior engineering roles and consulting on AI workflows.
 - **[OmaSwitch](https://github.com/piyush97/omaswitch)** — Alt+Tab window switcher for Omarchy with MRU ordering, live previews, and on-device OCR search · [Write-up](https://piyushmehta.com/blog/omaswitch-alt-tab-omarchy)
 - **[rigbench](https://github.com/piyush97/rigbench)** — Code-graded evals for choosing which local model and quantization to run on your own GPU · [Dashboard](https://piyush97.github.io/rigbench/)
 - **[PiyushMehta.com](https://github.com/piyush97/PiyushMehta.com)** — Portfolio, technical blog, and Ask Piyush assistant on Astro and Cloudflare Workers · [Live](https://piyushmehta.com)
+- **[profile-mcp](https://github.com/piyush97/profile-mcp)** — This profile as an MCP server: 6 tools, 4 live resources, one `interview-me` prompt · [Endpoint](https://profile-mcp.me-038.workers.dev/mcp)
+
+Think you out-build me? [GitCompete](https://github.com/piyush97/GitCompete) will settle it — formula is public, no hidden weights. · [Try it](https://piyush97.github.io/GitCompete/)
+
+<details>
+<summary><strong>If you're a hiring manager</strong></summary>
+
+- [agentgate](https://github.com/piyush97/agentgate) — the guardrail check on AI-agent PRs, on the Marketplace
+- [PiyushMehta.com](https://github.com/piyush97/PiyushMehta.com) — portfolio and Ask Piyush, live on Cloudflare Workers
+- [Resume](https://piyushmehta.com/resume) · [Book a call](https://calendly.com/piyushmehta/15min)
+</details>
+
+<details>
+<summary><strong>If you're a fellow homelabber</strong></summary>
+
+- [homelab-gitops](https://github.com/piyush97/homelab-gitops) — 24-container Proxmox homelab as GitOps
+- [proxmox-dr-mcp](https://github.com/piyush97/proxmox-dr-mcp) — MCP server for disaster recovery: snapshots, health checks, rollback
+- [watchbot](https://github.com/piyush97/watchbot) — homelab + social monitoring plugin for Hermes Agent
+</details>
+
+<details>
+<summary><strong>If you're a food-vlogger stan</strong></summary>
+
+- [IndianFoodRecommends](https://github.com/piyush97/IndianFoodRecommends) — restaurants ranked by distinct creators, with timestamped source clips · [Live](https://indian-food-recommends.vercel.app)
+- [roasttube](https://github.com/piyush97/roasttube) — reads your likes, does the math, Gemini writes the roast
+</details>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/rule-dark.svg">
@@ -64,3 +98,9 @@ Open to senior engineering roles and consulting on AI workflows.
 <!-- BLOG-POST-LIST:END -->
 
 [All posts](https://piyushmehta.com/blog)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/snake-light.svg">
+  <img src="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/snake-light.svg" alt="Contribution snake eating the last 28 weeks of real GitHub contributions" width="489" height="156" />
+</picture>

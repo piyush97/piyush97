@@ -18,6 +18,16 @@ import { fileURLToPath } from 'node:url';
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 const CHECK_ONLY = process.argv.includes('--check');
 
+/** Real contribution counts from scripts/fetch-contributions.mjs. */
+function loadContributions() {
+  const path = join(OUT, 'contributions.json');
+  if (!existsSync(path)) {
+    console.error('Missing assets/contributions.json — run: GH_TOKEN=$(gh auth token) node scripts/fetch-contributions.mjs');
+    process.exit(1);
+  }
+  return JSON.parse(readFileSync(path, 'utf8'));
+}
+
 /** Evidence Ledger Two-Ink tokens, inherited from piyushmehta.com DESIGN.md. */
 const THEMES = {
   dark: {
@@ -94,13 +104,61 @@ function renderRule(t) {
 </svg>`.trim() + '\n';
 }
 
+// --- Easter eggs: Two-Ink snake + typing line, from real data, no widgets ---
+
+const TYPING_LINES = [
+  'Senior Software Engineer — Toronto',
+  'Building production LLM systems: RAG, MCP, agentic workflows',
+  'Talk to my work, not my bio.',
+  'Open to senior engineering roles and AI-workflow consulting',
+];
+
+function renderTyping(t) {
+  const lines = TYPING_LINES.map((line, i) => `
+  <text x="22" y="23" font-family="${MONO}" font-size="13" font-weight="600" fill="${t.secondary}" opacity="0">${line.replace(/&/g, '&amp;')}<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.08;0.78;0.88;1" dur="${TYPING_LINES.length * 4}s" begin="${-i * 4}s" repeatCount="indefinite" /></text>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="36" viewBox="0 0 760 36" role="img" aria-label="${TYPING_LINES.join(' | ')}">
+  <rect x="8" y="10" width="8" height="16" fill="${t.signal}"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" /></rect>${lines}
+</svg>`.trim() + '\n';
+}
+
+function renderSnake(t, data) {
+  const CELL = 14, GAP = 3, PAD = 8;
+  const weeks = data.weeks.filter((w) => w.length);
+  const rows = Math.max(...weeks.map((w) => w.length));
+  const width = PAD * 2 + weeks.length * (CELL + GAP) - GAP;
+  const height = PAD * 2 + rows * (CELL + GAP) - GAP + 24; // caption room
+  const bucket = (n) => n === 0 ? t.rule : n < 5 ? t.muted : n < 15 ? t.secondary : t.signal;
+  const cells = [], path = [];
+  weeks.forEach((week, x) => {
+    // Serpentine: even weeks top→bottom, odd weeks bottom→top.
+    const order = x % 2 === 0 ? week : [...week].reverse();
+    for (const day of order) {
+      const row = x % 2 === 0 ? week.indexOf(day) : rows - 1 - week.indexOf(day);
+      const cx = PAD + x * (CELL + GAP) + CELL / 2;
+      const cy = PAD + row * (CELL + GAP) + CELL / 2;
+      path.push(`${path.length ? 'L' : 'M'}${cx.toFixed(1)},${cy.toFixed(1)}`);
+      cells.push(`  <rect x="${(cx - CELL / 2).toFixed(1)}" y="${(cy - CELL / 2).toFixed(1)}" width="${CELL}" height="${CELL}" rx="3" fill="${bucket(day.count)}" fill-opacity="${day.count === 0 ? '0.35' : '1'}" ${day.count ? '' : ''}/>`);
+    }
+  });
+  // Head + trailing segments follow the same serpentine path, staggered.
+  const segments = [5, 4.5, 4, 3.5, 3, 2.5, 2].map((r, i) => `
+  <circle r="${r}" fill="${i === 0 ? t.signal : t.text}" fill-opacity="${i === 0 ? '1' : '0.85'}"><animateMotion dur="36s" begin="${-i * 0.6}s" repeatCount="indefinite" path="${path.join(' ')}" /></circle>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Contribution snake: ${data.totalContributions} contributions in the last ${weeks.length} weeks, from real GitHub data">
+${cells.join('\n')}${segments}
+  <text x="${PAD}" y="${height - 8}" font-family="${MONO}" font-size="11" fill="${t.muted}">snake eats real contributions — ${data.totalContributions} in ${weeks.length} weeks · regenerated from GitHub GraphQL</text>
+</svg>`.trim() + '\n';
+}
+
 function buildAssets() {
+  const contributions = loadContributions();
   const assets = new Map();
   for (const [scheme, tokens] of Object.entries(THEMES)) {
     assets.set(`header-${scheme}.svg`, renderHeader(tokens));
     assets.set(`header-compact-${scheme}.svg`, renderHeaderCompact(tokens));
     assets.set(`cta-${scheme}.svg`, renderCta(tokens));
     assets.set(`rule-${scheme}.svg`, renderRule(tokens));
+    assets.set(`typing-${scheme}.svg`, renderTyping(tokens));
+    assets.set(`snake-${scheme}.svg`, renderSnake(tokens, contributions));
   }
   return assets;
 }
