@@ -46,7 +46,15 @@ Open to senior engineering roles and consulting on AI workflows.
 - **[PiyushMehta.com](https://github.com/piyush97/PiyushMehta.com)** — Portfolio, technical blog, and Ask Piyush assistant on Astro and Cloudflare Workers · [Live](https://piyushmehta.com)
 - **[profile-mcp](https://github.com/piyush97/profile-mcp)** — This profile as an MCP server: 6 tools, 4 live resources, one `interview-me` prompt · [Endpoint](https://profile-mcp.me-038.workers.dev/mcp)
 
-Think you out-build me? [GitCompete](https://github.com/piyush97/GitCompete) will settle it — formula is public, no hidden weights. · [Try it](https://piyush97.github.io/GitCompete/)
+<a href="https://piyush97.github.io/GitCompete/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/compete-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/compete-light.svg">
+    <img src="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/compete-light.svg" alt="Think you out-build me? Try GitCompete — formula is public" width="760" />
+  </picture>
+</a>
+
+[GitCompete](https://github.com/piyush97/GitCompete) will settle it — no hidden weights.
 
 <details>
 <summary><strong>If you're a hiring manager</strong></summary>

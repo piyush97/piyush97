@@ -4,7 +4,7 @@ This repository generates theme-baked Two-Ink SVG assets and runs structural and
 
 ```text
 $ node scripts/generate-readme-assets.mjs --check
-Verified 8 SVG assets match scripts/generate-readme-assets.mjs.
+Verified 14 SVG assets match scripts/generate-readme-assets.mjs.
 
 $ node scripts/lint-docs.mjs
 Verified 2 markdown file(s): 0 banned buzzwords, 0 emoji headings, <= 2 shields.io badges.
@@ -41,7 +41,7 @@ vale README.md docs/
 
 The following components maintain and verify the profile README:
 
-- `scripts/generate-readme-assets.mjs` holds the Two-Ink tokens from [DESIGN.md](../DESIGN.md) and writes six paired assets (`header`, `header-compact`, `cta`, `rule`, `typing`, `snake`) into `assets/` as `-dark.svg` and `-light.svg`. The `snake` is rendered from real data in `assets/contributions.json`; the `typing` line rotates four plain statements via SMIL, replacing the removed `Platane/snk` widget (off-palette, failed WCAG contrast) with an in-house, on-palette equivalent.
+- `scripts/generate-readme-assets.mjs` holds the Two-Ink tokens from [DESIGN.md](../DESIGN.md) and writes seven paired assets (`header`, `header-compact`, `cta`, `compete`, `rule`, `typing`, `snake`) into `assets/` as `-dark.svg` and `-light.svg`. The `compete` banner links to GitCompete. The `snake` is rendered from real data in `assets/contributions.json`; the `typing` line rotates four plain statements via SMIL, replacing the removed `Platane/snk` widget (off-palette, failed WCAG contrast) with an in-house, on-palette equivalent.
 - `scripts/fetch-contributions.mjs` fetches 27 weeks of contribution counts via GitHub GraphQL and writes `assets/contributions.json`. `.github/workflows/contributions.yml` runs it Mondays, regenerates assets, and commits only when the snake moved.
 - `README.md` embeds those assets via `raw.githubusercontent.com` inside `<picture>` tags with `prefers-color-scheme` and `max-width: 560px` media queries, and holds the `<!-- BLOG-POST-LIST:START -->` / `<!-- BLOG-POST-LIST:END -->` block.
 - `.github/workflows/blogpost.yml` runs nightly (`0 0 * * *`) via `gautamkrishnar/blog-post-workflow` (SHA-pinned) to sync the latest three posts from `https://piyushmehta.com/rss.xml`.

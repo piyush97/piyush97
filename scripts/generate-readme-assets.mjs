@@ -97,6 +97,17 @@ function renderCta(t) {
 </svg>`.trim() + '\n';
 }
 
+function renderCompete(t) {
+  return `
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="72" viewBox="0 0 760 72" role="img" aria-label="Think you out-build me? Try GitCompete — formula is public">
+  <rect x="0.5" y="0.5" width="759" height="71" rx="8" fill="${t.surface}" stroke="${t.cardBorder}" stroke-width="1"/>
+  <text x="20" y="32" font-family="${SANS}" font-size="18" font-weight="800" letter-spacing="-0.01em" fill="${t.text}">Think you out-build me?</text>
+  <text x="20" y="53" font-family="${MONO}" font-size="13" font-weight="600" fill="${t.secondary}"><tspan fill="${t.signal}">GitCompete</tspan> — formula is public</text>
+  <rect x="644" y="18" width="96" height="36" rx="6" fill="${t.signal}"/>
+  <text x="692" y="36.5" text-anchor="middle" dominant-baseline="central" font-family="${MONO}" font-size="12" font-weight="700" letter-spacing="0.08em" fill="${t.signalText}">TRY IT</text>
+</svg>`.trim() + '\n';
+}
+
 function renderRule(t) {
   return `
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="8" viewBox="0 0 760 8" role="presentation" aria-hidden="true">
@@ -114,8 +125,12 @@ const TYPING_LINES = [
 ];
 
 function renderTyping(t) {
+  // Each line owns one 4s slot of the cycle: 0.3s in, hold, 0.3s out, then blank.
+  const SLOT = 4, FADE = 0.3;
+  const cycle = TYPING_LINES.length * SLOT;
+  const keyTimes = [0, FADE, SLOT - FADE, SLOT, cycle].map((s) => +(s / cycle).toFixed(5)).join(';');
   const lines = TYPING_LINES.map((line, i) => `
-  <text x="22" y="23" font-family="${MONO}" font-size="13" font-weight="600" fill="${t.secondary}" opacity="0">${line.replace(/&/g, '&amp;')}<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.08;0.78;0.88;1" dur="${TYPING_LINES.length * 4}s" begin="${-i * 4}s" repeatCount="indefinite" /></text>`).join('');
+  <text x="22" y="23" font-family="${MONO}" font-size="13" font-weight="600" fill="${t.secondary}" opacity="0">${line.replace(/&/g, '&amp;')}<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="${keyTimes}" dur="${cycle}s" begin="${i * SLOT}s" repeatCount="indefinite" /></text>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="36" viewBox="0 0 760 36" role="img" aria-label="${TYPING_LINES.join(' | ')}">
   <rect x="8" y="10" width="8" height="16" fill="${t.signal}"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" /></rect>${lines}
 </svg>`.trim() + '\n';
@@ -124,28 +139,45 @@ function renderTyping(t) {
 function renderSnake(t, data) {
   const CELL = 14, GAP = 3, PAD = 8;
   const weeks = data.weeks.filter((w) => w.length);
-  const rows = Math.max(...weeks.map((w) => w.length));
+  const rows = 7; // Sunday to Saturday, as on the GitHub calendar
   const width = PAD * 2 + weeks.length * (CELL + GAP) - GAP;
   const height = PAD * 2 + rows * (CELL + GAP) - GAP + 24; // caption room
   const bucket = (n) => n === 0 ? t.rule : n < 5 ? t.muted : n < 15 ? t.secondary : t.signal;
-  const cells = [], path = [];
+  const cells = [], slots = [];
   weeks.forEach((week, x) => {
-    // Serpentine: even weeks top→bottom, odd weeks bottom→top.
-    const order = x % 2 === 0 ? week : [...week].reverse();
-    for (const day of order) {
-      const row = x % 2 === 0 ? week.indexOf(day) : rows - 1 - week.indexOf(day);
+    // Partial first/last weeks sit on their real weekday rows, not packed to the top.
+    const byRow = new Map(week.map((day) => [new Date(`${day.date}T00:00:00Z`).getUTCDay(), day]));
+    for (let step = 0; step < rows; step++) {
+      // Serpentine: even weeks top→bottom, odd weeks bottom→top.
+      const row = x % 2 === 0 ? step : rows - 1 - step;
+      const day = byRow.get(row);
       const cx = PAD + x * (CELL + GAP) + CELL / 2;
       const cy = PAD + row * (CELL + GAP) + CELL / 2;
-      path.push(`${path.length ? 'L' : 'M'}${cx.toFixed(1)},${cy.toFixed(1)}`);
-      cells.push(`  <rect x="${(cx - CELL / 2).toFixed(1)}" y="${(cy - CELL / 2).toFixed(1)}" width="${CELL}" height="${CELL}" rx="3" fill="${bucket(day.count)}" fill-opacity="${day.count === 0 ? '0.35' : '1'}" ${day.count ? '' : ''}/>`);
+      slots.push({ day, point: `${cx.toFixed(1)},${cy.toFixed(1)}` });
+      if (day) cells.push(`  <rect x="${(cx - CELL / 2).toFixed(1)}" y="${(cy - CELL / 2).toFixed(1)}" width="${CELL}" height="${CELL}" rx="3" fill="${bucket(day.count)}" fill-opacity="${day.count === 0 ? '0.35' : '1'}"/>`);
     }
   });
-  // Head + trailing segments follow the same serpentine path, staggered.
-  const segments = [5, 4.5, 4, 3.5, 3, 2.5, 2].map((r, i) => `
-  <circle r="${r}" fill="${i === 0 ? t.signal : t.text}" fill-opacity="${i === 0 ? '1' : '0.85'}"><animateMotion dur="36s" begin="${-i * 0.6}s" repeatCount="indefinite" path="${path.join(' ')}" /></circle>`).join('');
+  // Run from the first real day to the last. Dateless slots in between stay on
+  // the path so every step is one cell, never a diagonal.
+  const route = slots.slice(slots.findIndex((s) => s.day), slots.findLastIndex((s) => s.day) + 1);
+  const path = route.map((s, i) => `${i ? 'L' : 'M'}${s.point}`);
+  // Head + trailing segments follow the same path. Positive begins make the
+  // body lag the head; each lag is sized from the radii so neighbours overlap
+  // slightly and read as one snake. Segments stay hidden until their delayed
+  // start, otherwise they would sit at the SVG origin.
+  const DUR = 36, OVERLAP = 0.85;
+  const radii = [5, 4.5, 4, 3.5, 3, 2.5, 2];
+  const pxPerSecond = ((route.length - 1) * (CELL + GAP)) / DUR;
+  let lagPx = 0;
+  const segments = radii.map((r, i) => {
+    if (i) lagPx += (radii[i - 1] + r) * OVERLAP;
+    const begin = `${+(lagPx / pxPerSecond).toFixed(3)}s`;
+    return `
+  <circle r="${r}" fill="${i === 0 ? t.signal : t.text}" fill-opacity="${i === 0 ? '1' : '0.85'}" opacity="0"><set attributeName="opacity" to="1" begin="${begin}" /><animateMotion dur="${DUR}s" begin="${begin}" repeatCount="indefinite" path="${path.join(' ')}" /></circle>`;
+  }).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Contribution snake: ${data.totalContributions} contributions in the last ${weeks.length} weeks, from real GitHub data">
 ${cells.join('\n')}${segments}
-  <text x="${PAD}" y="${height - 8}" font-family="${MONO}" font-size="11" fill="${t.muted}">snake eats real contributions — ${data.totalContributions} in ${weeks.length} weeks · regenerated from GitHub GraphQL</text>
+  <text x="${PAD}" y="${height - 8}" font-family="${MONO}" font-size="11" fill="${t.muted}">snake eats real contributions — ${data.totalContributions} in ${weeks.length} weeks · refreshed weekly</text>
 </svg>`.trim() + '\n';
 }
 
@@ -156,6 +188,7 @@ function buildAssets() {
     assets.set(`header-${scheme}.svg`, renderHeader(tokens));
     assets.set(`header-compact-${scheme}.svg`, renderHeaderCompact(tokens));
     assets.set(`cta-${scheme}.svg`, renderCta(tokens));
+    assets.set(`compete-${scheme}.svg`, renderCompete(tokens));
     assets.set(`rule-${scheme}.svg`, renderRule(tokens));
     assets.set(`typing-${scheme}.svg`, renderTyping(tokens));
     assets.set(`snake-${scheme}.svg`, renderSnake(tokens, contributions));

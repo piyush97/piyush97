@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="72" viewBox="0 0 760 72" role="img" aria-label="Think you out-build me? Try GitCompete — formula is public">
+  <rect x="0.5" y="0.5" width="759" height="71" rx="8" fill="#fffaf0" stroke="#9a8f7c" stroke-width="1"/>
+  <text x="20" y="32" font-family="'Muli', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="-0.01em" fill="#121827">Think you out-build me?</text>
+  <text x="20" y="53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="600" fill="#5a5f70"><tspan fill="#8d3d1f">GitCompete</tspan> — formula is public</text>
+  <rect x="644" y="18" width="96" height="36" rx="6" fill="#8d3d1f"/>
+  <text x="692" y="36.5" text-anchor="middle" dominant-baseline="central" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="0.08em" fill="#fffaf0">TRY IT</text>
+</svg>
