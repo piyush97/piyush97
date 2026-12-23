@@ -28,7 +28,7 @@ Open to senior engineering roles and consulting on AI workflows.
 
 [piyushmehta.com](https://piyushmehta.com) · [LinkedIn](https://www.linkedin.com/in/piyush24/) · [Resume](https://piyushmehta.com/resume)
 
-**Talk to my work, not my bio.** This profile is also an [MCP server](https://github.com/piyush97/profile-mcp) — repos, posts, and decisions live from the GitHub API and RSS, queryable by any agent: `https://profile-mcp.me-038.workers.dev/mcp`
+**Talk to my work, not my bio.** This profile is also an [MCP server](https://github.com/piyush97/profile-mcp) — repos, posts, and decisions live from the GitHub API and RSS, queryable by any agent: `https://piyushmehta.com/mcp`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/piyush97/piyush97/master/assets/rule-dark.svg">
@@ -44,7 +44,7 @@ Open to senior engineering roles and consulting on AI workflows.
 - **[OmaSwitch](https://github.com/piyush97/omaswitch)** — Alt+Tab window switcher for Omarchy with MRU ordering, live previews, and on-device OCR search · [Write-up](https://piyushmehta.com/blog/omaswitch-alt-tab-omarchy)
 - **[rigbench](https://github.com/piyush97/rigbench)** — Code-graded evals for choosing which local model and quantization to run on your own GPU · [Dashboard](https://piyush97.github.io/rigbench/)
 - **[PiyushMehta.com](https://github.com/piyush97/PiyushMehta.com)** — Portfolio, technical blog, and Ask Piyush assistant on Astro and Cloudflare Workers · [Live](https://piyushmehta.com)
-- **[profile-mcp](https://github.com/piyush97/profile-mcp)** — This profile as an MCP server: 6 tools, 4 live resources, one `interview-me` prompt · [Endpoint](https://profile-mcp.me-038.workers.dev/mcp)
+- **[profile-mcp](https://github.com/piyush97/profile-mcp)** — This profile as an MCP server: 6 tools, 4 live resources, one `interview-me` prompt · [Endpoint](https://piyushmehta.com/mcp)
 
 <a href="https://piyush97.github.io/GitCompete/">
   <picture>

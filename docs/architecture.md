@@ -46,7 +46,7 @@ The following components maintain and verify the profile README:
 - `README.md` embeds those assets via `raw.githubusercontent.com` inside `<picture>` tags with `prefers-color-scheme` and `max-width: 560px` media queries, and holds the `<!-- BLOG-POST-LIST:START -->` / `<!-- BLOG-POST-LIST:END -->` block.
 - `.github/workflows/blogpost.yml` runs nightly (`0 0 * * *`) via `gautamkrishnar/blog-post-workflow` (SHA-pinned) to sync the latest three posts from `https://piyushmehta.com/rss.xml`.
 - `.github/workflows/verify.yml` runs on pushes to `master` and on pull requests to check SVG parity (`--check`), verify `BLOG-POST-LIST` markers and referenced SVG paths, run `node scripts/lint-docs.mjs`, and execute `piyush97/agentgate` on PRs.
-- The profile is also exposed as an MCP server at [profile-mcp](https://github.com/piyush97/profile-mcp) (`https://profile-mcp.me-038.workers.dev/mcp`) — live repos, posts, and decisions, linked from the README under "Talk to my work, not my bio."
+- The profile is also exposed as an MCP server at [profile-mcp](https://github.com/piyush97/profile-mcp) (`https://piyushmehta.com/mcp`) — live repos, posts, and decisions, linked from the README under "Talk to my work, not my bio."
 - `.vale.ini`, `styles/AntiSlop/Buzzwords.yml`, `styles/AntiSlop/NoEmojiHeadings.yml`, and `scripts/lint-docs.mjs` enforce banned-word, emoji-heading, and badge-cap rules on `README.md` and `docs/**/*.md` (excluding `AGENTS.md`, which enumerates the banned words as policy).
 
 ### Design decision
