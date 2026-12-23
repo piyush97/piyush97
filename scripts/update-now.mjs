@@ -10,6 +10,7 @@
  * README.md alone; an unreachable feed keeps the post that is already there.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { get as httpsGet } from 'node:https';
 
 const LOGIN = 'piyush97';
 const REPOS_URL = `https://api.github.com/users/${LOGIN}/repos?per_page=100&sort=pushed`;
@@ -34,6 +35,29 @@ async function get(url, headers = {}) {
   });
   if (!response.ok) throw new Error(`${url} returned HTTP ${response.status}`);
   return response;
+}
+
+// Cloudflare answers fetch() from Actions runners with a bot challenge (HTTP 403) on the
+// feed; a plain node:https request with the same User-Agent is let through.
+function getFeed() {
+  return new Promise((resolve, reject) => {
+    const options = {
+      headers: { 'User-Agent': `${LOGIN}-update-now`, Accept: 'application/rss+xml' },
+      signal: AbortSignal.timeout(15_000),
+    };
+    httpsGet(FEED_URL, options, (response) => {
+      if (response.statusCode !== 200) {
+        response.resume();
+        reject(new Error(`${FEED_URL} returned HTTP ${response.statusCode}`));
+        return;
+      }
+      let body = '';
+      response.setEncoding('utf8');
+      response.on('data', (chunk) => (body += chunk));
+      response.on('end', () => resolve(body));
+      response.on('error', reject);
+    }).on('error', reject);
+  });
 }
 
 /** One line of literal text: no markup, comments, or links can come from the source. */
@@ -67,14 +91,15 @@ async function currentRepo() {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   });
   const [repo] = (await response.json())
-    .filter((r) => !r.archived && !r.private && !EXCLUDED.has(r.name))
+    // A fresh fork inherits upstream's pushed_at, which is not something being built here.
+    .filter((r) => !r.fork && !r.archived && !r.private && !EXCLUDED.has(r.name))
     .sort((a, b) => Date.parse(b.pushed_at) - Date.parse(a.pushed_at));
   if (!repo) throw new Error('No eligible repository found');
   return repo;
 }
 
 async function latestPost() {
-  const xml = await (await get(FEED_URL)).text();
+  const xml = await getFeed();
   const item = xml.match(/<item>([\s\S]*?)<\/item>/)?.[1];
   const title = item?.match(/<title>([\s\S]*?)<\/title>/)?.[1];
   const link = item?.match(/<link>([\s\S]*?)<\/link>/)?.[1];
@@ -101,7 +126,8 @@ let post = current.split(POST_LABEL)[1] ?? '';
 try {
   post = await latestPost();
 } catch (error) {
-  console.warn(`Keeping the current post: ${error.message}`);
+  // ::warning:: surfaces this on the workflow run, which otherwise looks green.
+  console.warn(`::warning::Keeping the current post: ${error.message}`);
 }
 
 const line =
