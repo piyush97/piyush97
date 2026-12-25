@@ -13,7 +13,7 @@ Building production LLM systems (RAG pipelines, MCP tools, and agentic workflows
 Open to senior engineering roles and consulting on AI workflows.
 
 <!-- NOW:START -->
-> **Now:** building [rigbench](https://github.com/piyush97/rigbench) — last pushed today, Personal, code-graded evals for picking the right local model and quantization for your own hardware. Latest post: [Steps × Context: Where 64.5% of a Coding-Agent Bill Goes](https://piyushmehta.com/blog/agent-bill-is-steps-times-context)
+> **Now:** building [rigbench](https://github.com/piyush97/rigbench) — last pushed yesterday, Personal, code-graded evals for picking the right local model and quantization for your own hardware. Latest post: [Steps × Context: Where 64.5% of a Coding-Agent Bill Goes](https://piyushmehta.com/blog/agent-bill-is-steps-times-context)
 <!-- NOW:END -->
 
 <picture>
