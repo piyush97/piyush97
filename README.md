@@ -13,7 +13,7 @@ Building production LLM systems (RAG pipelines, MCP tools, and agentic workflows
 Open to senior engineering roles and consulting on AI workflows.
 
 <!-- NOW:START -->
-> **Now:** building [agentgate](https://github.com/piyush97/agentgate) — last pushed today, Block AI-agent PRs that weaken tests, edit guardrails, or escalate CI permissions. Latest post: [Steps × Context: Where 64.5% of a Coding-Agent Bill Goes](https://piyushmehta.com/blog/agent-bill-is-steps-times-context)
+> **Now:** building [agentgate](https://github.com/piyush97/agentgate) — last pushed yesterday, Block AI-agent PRs that weaken tests, edit guardrails, or escalate CI permissions. Latest post: [Steps × Context: Where 64.5% of a Coding-Agent Bill Goes](https://piyushmehta.com/blog/agent-bill-is-steps-times-context)
 <!-- NOW:END -->
 
 <picture>
