@@ -13,7 +13,7 @@ Building production LLM systems (RAG pipelines, MCP tools, and agentic workflows
 Open to senior engineering roles and consulting on AI workflows.
 
 <!-- NOW:START -->
-> **Now:** building [awesome-portfolio](https://github.com/piyush97/awesome-portfolio) — last pushed today, A template for all of you to create and deploy an Awesome Portfolio for free without writing code. Latest post: [Steps × Context: Where 64.5% of a Coding-Agent Bill Goes](https://piyushmehta.com/blog/agent-bill-is-steps-times-context)
+> **Now:** building [awesome-portfolio](https://github.com/piyush97/awesome-portfolio) — last pushed yesterday, A template for all of you to create and deploy an Awesome Portfolio for free without writing code. Latest post: [Steps × Context: Where 64.5% of a Coding-Agent Bill Goes](https://piyushmehta.com/blog/agent-bill-is-steps-times-context)
 <!-- NOW:END -->
 
 <picture>
