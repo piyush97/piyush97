@@ -13,7 +13,7 @@ Building production LLM systems (RAG pipelines, MCP tools, and agentic workflows
 Open to senior engineering roles and consulting on AI workflows.
 
 <!-- NOW:START -->
-> **Now:** building [localroute](https://github.com/piyush97/localroute) — last pushed yesterday, Local-first OpenAI-compatible LLM router: 4ms INT8 ONNX semantic + ordinal complexity classification, online contextual bandit, circuit breakers, fail-closed local-only lane, and zero-CDN telemetry dashboard. Latest post: [Steps × Context: Where 64.5% of a Coding-Agent Bill Goes](https://piyushmehta.com/blog/agent-bill-is-steps-times-context)
+> **Now:** building [PiyushMehta.com](https://github.com/piyush97/PiyushMehta.com) — last pushed today, Portfolio, technical blog, and Ask Piyush: a streaming AI assistant grounded in my work and writing, powered by Cloudflare Workers AI. Built with Astro 7, React 19, and Tailwind CSS v4. Latest post: [Steps × Context: Where 64.5% of a Coding-Agent Bill Goes](https://piyushmehta.com/blog/agent-bill-is-steps-times-context)
 <!-- NOW:END -->
 
 <picture>
